@@ -1,0 +1,32 @@
+import Link from "next/link";
+
+export const Navbar = () => {
+  return (
+    <nav className="w-full py-5 items-center justify-between">
+      <div className="flex items-center gap-8">
+        <Link href="/">
+          <h1 className="text-3xl font-bold">
+            Next<span className="text-blue-500">Pro</span>
+          </h1>
+        </Link>
+
+        <div className="flex items-center gap-2">
+          <Link href="/" className="">
+            Home
+          </Link>
+          <Link href="/blog" className="">
+            Blog
+          </Link>
+          <Link href="/create" className="">
+            Create
+          </Link>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Link href="/auth/sign-up">Sign up</Link>
+        <Link href="/auth/login">Login</Link>
+      </div>
+    </nav>
+  );
+};
