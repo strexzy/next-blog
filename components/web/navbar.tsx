@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { buttonVariants } from "../ui/button";
+import { ThemeToggle } from "./theme-toggle";
 
 export const Navbar = () => {
   return (
-    <nav className="w-full py-5 items-center justify-between">
+    <nav className="w-full py-5 flex items-center justify-between">
       <div className="flex items-center gap-8">
         <Link href="/">
           <h1 className="text-3xl font-bold">
@@ -11,21 +13,29 @@ export const Navbar = () => {
         </Link>
 
         <div className="flex items-center gap-2">
-          <Link href="/" className="">
+          <Link href="/" className={buttonVariants({ variant: "ghost" })}>
             Home
           </Link>
-          <Link href="/blog" className="">
+          <Link href="/blog" className={buttonVariants({ variant: "ghost" })}>
             Blog
           </Link>
-          <Link href="/create" className="">
+          <Link href="/create" className={buttonVariants({ variant: "ghost" })}>
             Create
           </Link>
         </div>
       </div>
 
       <div className="flex items-center gap-2">
-        <Link href="/auth/sign-up">Sign up</Link>
-        <Link href="/auth/login">Login</Link>
+        <Link className={buttonVariants()} href="/auth/sign-up">
+          Sign up
+        </Link>
+        <Link
+          className={buttonVariants({ variant: "secondary" })}
+          href="/auth/login"
+        >
+          Login
+        </Link>
+        <ThemeToggle />
       </div>
     </nav>
   );
