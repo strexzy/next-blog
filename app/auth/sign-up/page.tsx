@@ -19,6 +19,8 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client";
+import z from "zod";
 
 const SignUpPage = () => {
   const form = useForm({
@@ -30,8 +32,12 @@ const SignUpPage = () => {
     },
   });
 
-  const onSubmit = () => {
-    console.log("123123");
+  const onSubmit = async (data: z.infer<typeof signUpSchema>) => {
+    await authClient.signUp.email({
+      email: data.email,
+      name: data.name,
+      password: data.password,
+    });
   };
 
   return (
@@ -95,7 +101,7 @@ const SignUpPage = () => {
                 </Field>
               )}
             />
-            <Button>Sign up</Button>
+            <Button type="submit">Sign up</Button>
           </FieldGroup>
         </form>
       </CardContent>
